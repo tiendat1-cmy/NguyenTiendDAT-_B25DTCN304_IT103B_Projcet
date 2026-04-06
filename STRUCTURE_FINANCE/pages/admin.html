@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rikkei Cinema - Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../CSS/admin.css" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <!-- sidebar -->
+      <div class="sidebar">
+        <div class="logo">
+          <span class="red-dot">
+            <img src="../assets/images/Background (2).svg" alt="" />
+          </span>
+          <span>Rikkei <span class="red-text">Cinema</span></span>
+        </div>
+        <div class="menu">
+          <div class="menu-item active" id="menu-movie">
+            <i class="fa-solid fa-film" style="margin-right: 8px"></i>Quản lý
+            phim
+          </div>
+          <div class="menu-item" id="menu-ticket">
+            <i class="fa-solid fa-ticket" style="margin-right: 8px"></i>Quản lý
+            vé
+          </div>
+        </div>
+        <div class="user-info">
+          <img src="../assets/images/Image+Border.svg" class="avatar" />
+          <div>
+            <p>Admin Quản lý</p>
+            <small>LQTuan@rikkei.edu.vn</small>
+            <i
+              class="fa-solid fa-right-from-bracket logout-icon"
+              onclick="openLogoutModal()"
+            ></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- main- content -->
+      <div class="main-content">
+        <!--quản lý phim -->
+        <div id="moviePage">
+          <div class="header">
+            <div>
+              <h1>Quản lý danh sách phim</h1>
+              <p>
+                Xem, chỉnh sửa và quản lý tất cả phim hiện có trên hệ thống.
+              </p>
+            </div>
+            <div class="header-right">
+              <div class="search-box">
+                <input
+                  type="text"
+                  class="search-input"
+                  placeholder="Tìm kiếm phim..."
+                />
+                <span class="clear-btn">&times;</span>
+              </div>
+
+              <button class="btn-add">+ Thêm phim mới</button>
+            </div>
+          </div>
+          <div class="filters">
+            <span class="filter-item active" data-filter="all">Tất cả</span>
+            <span class="filter-item" data-filter="1">Đang chiếu</span>
+            <span class="filter-item" data-filter="2">Sắp chiếu</span>
+            <span class="filter-item" data-filter="0">Đã chiếu</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>ẢNH BÌA</th>
+                  <th>TÊN PHIM</th>
+                  <th>THỂ LOẠI</th>
+                  <th>THỜI LƯỢNG</th>
+                  <th>NGÀY KHỞI CHIẾU</th>
+                  <th>TRẠNG THÁI</th>
+                  <th>THAO TÁC</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="pagination-container">
+              <div class="showing-text">
+                Hiển thị <b>0-0</b> trên <b>0</b> phim
+              </div>
+              <div class="pagination"></div>
+            </div>
+          </div>
+        </div>
+
+        <!--quản lý vé  -->
+        <div id="ticketPage" style="display: none">
+          <div class="ticket-header">
+            <h1>Quản lý vé đã đặt</h1>
+            <div class="ticket-header-right">
+              <input
+                type="text"
+                id="ticketSearch"
+                placeholder="Tìm kiếm mã vé, tên khách..."
+              />
+              <i class="fa-regular fa-bell"></i>
+            </div>
+          </div>
+          <div class="ticket-stats">
+            <div class="stat-card">
+              <p>Tổng vé</p>
+              <h2 id="statTotal">0</h2>
+              <span class="green">+12% so với hôm qua</span>
+            </div>
+            <div class="stat-card">
+              <p>Doanh thu</p>
+              <h2 id="statRevenue">0đ</h2>
+              <span class="green">+5% so với mục tiêu</span>
+            </div>
+            <div class="stat-card">
+              <p>Vé chờ xác nhận</p>
+              <h2 id="statPending">0</h2>
+              <span class="yellow">⚠ Cần xử lý ngay</span>
+            </div>
+          </div>
+          <button class="btn-add-ticket" onclick="openTicketModal('add')">
+            + Đặt vé tại quầy
+          </button>
+          <div class="ticket-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>MÃ VÉ</th>
+                  <th>KHÁCH HÀNG</th>
+                  <th>PHIM</th>
+                  <th>SUẤT CHIẾU</th>
+                  <th>GHẾ</th>
+                  <th>TỔNG TIỀN</th>
+                  <th>TRẠNG THÁI</th>
+                  <th>THAO TÁC</th>
+                </tr>
+              </thead>
+              <tbody id="ticketTbody"></tbody>
+            </table>
+            <div class="pagination-container">
+              <div class="showing-text" id="ticketShowingText">
+                Hiển thị 0-0 trên 0 vé
+              </div>
+              <div class="pagination" id="ticketPagination"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="toast"></div>
+
+        <!-- đăng xuất -->
+        <div id="logoutModal" class="modal hidden">
+          <div class="modal-content">
+            <h3>Xác nhận đăng xuất</h3>
+            <p>Bạn có chắc muốn đăng xuất không?</p>
+            <div class="modal-actions">
+              <button onclick="closeLogoutModal()" class="btn-cancel">
+                Hủy
+              </button>
+              <button onclick="confirmLogout()" class="btn-confirm">
+                Đăng xuất
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- modal thêm sử phim  -->
+        <div id="movieModal" class="modal hidden">
+          <div class="modal-movie-content">
+            <div class="modal-header">
+              <h2 id="modalTitle">Thêm Phim Mới</h2>
+              <i
+                class="fa-solid fa-xmark close-modal"
+                onclick="closeMovieModal()"
+              ></i>
+            </div>
+            <form id="movieForm" novalidate>
+              <div class="form-group full-width">
+                <label>Tên phim <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="movieTitle"
+                  placeholder="Nhập tên phim"
+                />
+                <span class="error-msg" id="err-title"></span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Thể loại <span class="required">*</span></label>
+                  <select id="movieGenre">
+                    <option value="">Chọn thể loại</option>
+                    <option value="Hành động">Hành động</option>
+                    <option value="Viễn tưởng">Viễn tưởng</option>
+                    <option value="Hoạt hình">Hoạt hình</option>
+                    <option value="Hài">Hài</option>
+                    <option value="Kinh dị">Kinh dị</option>
+                    <option value="Tâm lý">Tâm lý</option>
+                    <option value="Tình cảm">Tình cảm</option>
+                    <option value="Bí ẩn">Bí ẩn</option>
+                  </select>
+                  <span class="error-msg" id="err-genre"></span>
+                </div>
+                <div class="form-group">
+                  <label
+                    >Thời lượng (phút) <span class="required">*</span></label
+                  >
+                  <input
+                    type="number"
+                    id="movieDuration"
+                    placeholder="Ví dụ: 120"
+                    min="1"
+                  />
+                  <span class="error-msg" id="err-duration"></span>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Ngày khởi chiếu <span class="required">*</span></label>
+                  <input type="date" id="movieDate" />
+                  <span class="error-msg" id="err-date"></span>
+                </div>
+                <div class="form-group">
+                  <label>Trạng thái</label>
+                  <select id="movieStatus">
+                    <option value="Đang chiếu">Đang chiếu</option>
+                    <option value="Sắp chiếu">Sắp chiếu</option>
+                    <option value="Đã chiếu">Đã chiếu</option>
+                  </select>
+                  <span id="err-status" class="error"></span>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label>Giá vé (VNĐ) <span class="required">*</span></label>
+                <input
+                  type="number"
+                  id="moviePrice"
+                  placeholder="Ví dụ: 90000"
+                  min="0"
+                />
+                <span class="error-msg" id="err-price"></span>
+              </div>
+              <div class="form-group full-width">
+                <label>URL Ảnh bìa <span class="required">*</span></label>
+                <div class="input-with-button">
+                  <input
+                    type="text"
+                    id="moviePoster"
+                    placeholder="https://example.com/poster.jpg"
+                  />
+                  <button type="button" class="btn-upload">Tải Ảnh</button>
+                </div>
+                <span id="err-poster" class="error"></span>
+              </div>
+              <div class="form-group full-width">
+                <label>Mô tả ngắn <span class="required">*</span></label>
+                <textarea
+                  id="movieDesc"
+                  rows="4"
+                  placeholder="Nhập tóm tắt nội dung phim..."
+                ></textarea>
+                <span id="err-desc" class="error"></span>
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="closeMovieModal()"
+                >
+                  Hủy
+                </button>
+                <button type="submit" class="btn-primary" id="modalSubmitBtn">
+                  + Thêm mới
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- modal xóa phim -->
+        <div id="deleteModal" class="modal hidden">
+          <div class="delete-box">
+            <i class="fa-solid fa-triangle-exclamation warning-icon"></i>
+            <h3>Xác nhận xóa phim</h3>
+            <p id="deleteText"></p>
+            <div class="modal-actions">
+              <button onclick="closeDeleteModal(true)" class="btn-cancel">
+                Hủy
+              </button>
+              <button onclick="confirmDelete()" class="btn-confirm">
+                Xóa ngay
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!--modal thêm sừa vé  -->
+        <div id="ticketModal" class="modal hidden">
+          <div class="modal-movie-content">
+            <div class="modal-header">
+              <div>
+                <h2 id="ticketModalTitle">Thêm Mới Đặt Vé</h2>
+                <span
+                  class="ticket-code-badge hidden"
+                  id="ticketCodeBadge"
+                ></span>
+              </div>
+              <i
+                class="fa-solid fa-xmark close-modal"
+                onclick="closeTicketModal()"
+              ></i>
+            </div>
+
+            <div class="locked-warning hidden" id="lockedWarning">
+              <i class="fa-solid fa-lock"></i>
+              Vé đã thanh toán — không thể thay đổi phim và suất chiếu.
+            </div>
+
+            <form id="ticketForm" novalidate>
+              <!-- Khách hàng -->
+              <div class="form-group">
+                <label>Chọn khách hàng <span class="required">*</span></label>
+                <div class="input-icon-wrap">
+                  <i class="fa-solid fa-user-group field-icon"></i>
+                  <input
+                    type="text"
+                    id="ticketCustomerName"
+                    placeholder="Tìm kiếm tên hoặc SĐT..."
+                  />
+                </div>
+                <span class="error-msg" id="err-tcustomer"></span>
+              </div>
+
+              <!-- phim và xuất chiếu -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Chọn phim <span class="required">*</span></label>
+                  <div class="select-icon-wrap">
+                    <i class="fa-solid fa-clapperboard field-icon"></i>
+                    <select id="ticketMovie" onchange="onMovieChange()">
+                      <option value="">Chọn phim đang chiếu...</option>
+                    </select>
+                  </div>
+                  <span class="error-msg" id="err-tmovie"></span>
+                </div>
+                <div class="form-group">
+                  <label>Chọn suất chiếu <span class="required">*</span></label>
+                  <div class="select-icon-wrap">
+                    <i class="fa-regular fa-calendar field-icon"></i>
+                    <select id="ticketShowtime">
+                      <option value="">Chọn Suất</option>
+                    </select>
+                  </div>
+                  <span class="error-msg" id="err-tshowtime"></span>
+                </div>
+              </div>
+
+              <!-- ghế  -->
+              <div class="form-group">
+                <label>Chọn ghế <span class="required">*</span></label>
+                <div class="input-icon-wrap">
+                  <i class="fa-solid fa-chair field-icon"></i>
+                  <input type="text" id="ticketSeats" placeholder="F5, F6" />
+                </div>
+                <small
+                  style="
+                    color: #888;
+                    font-size: 12px;
+                    margin-top: 4px;
+                    display: block;
+                  "
+                >
+                  Phân cách bằng dấu phẩy. Hệ thống sẽ kiểm tra ghế trùng tự
+                  động.
+                </small>
+                <span class="error-msg" id="err-tseats"></span>
+              </div>
+
+              <!-- phương thức thah toán -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label
+                    >Phương thức thanh toán
+                    <span class="required">*</span></label
+                  >
+                  <div class="select-icon-wrap">
+                    <i class="fa-solid fa-wallet field-icon"></i>
+                    <select id="ticketPayMethod">
+                      <option value="">-- Chọn phương thức --</option>
+                      <option value="0">Tiền mặt</option>
+                      <option value="1">Chuyển khoản</option>
+                      <option value="2">Thẻ ngân hàng</option>
+                    </select>
+                  </div>
+                  <span class="error-msg" id="err-tpaymethod"></span>
+                </div>
+                <div class="form-group">
+                  <label>Trạng thái thanh toán</label>
+                  <div class="select-icon-wrap">
+                    <i class="fa-regular fa-circle-check field-icon"></i>
+                    <select id="ticketPayStatus">
+                      <option value="pending">Chờ xử lý</option>
+                      <option value="paid">Đã thanh toán</option>
+                      <option value="cancelled">Đã hủy</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ghi chú -->
+              <div class="form-group">
+                <label>Ghi chú của admin</label>
+                <textarea
+                  id="ticketNote"
+                  placeholder="Nhập ghi chú của admin..."
+                ></textarea>
+              </div>
+
+              <!-- tổng tiền -->
+              <div class="ticket-total-box">
+                <div class="ticket-total-icon">
+                  <i class="fa-solid fa-receipt"></i>
+                </div>
+                <div class="ticket-total-body">
+                  <div class="ticket-total-label">Tổng tiền dự kiến</div>
+                  <div class="ticket-total-price" id="ticketTotalDisplay">
+                    0đ
+                  </div>
+                </div>
+                <div class="ticket-total-right">
+                  <span id="seatCountInfo">0 vé x 0đ</span><br />
+                  <span>Đã bao gồm VAT</span>
+                </div>
+              </div>
+
+              <span id="seatCountDisplay" style="display: none">0</span>
+
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn-secondary"
+                  onclick="closeTicketModal()"
+                >
+                  Hủy
+                </button>
+                <button type="submit" class="btn-primary" id="ticketSubmitBtn">
+                  <i class="fa-solid fa-check"></i> Xác nhận đặt vé
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!--modal xóa vé -->
+        <div id="deleteTicketModal" class="modal hidden">
+          <div class="delete-box">
+            <i class="fa-solid fa-triangle-exclamation warning-icon"></i>
+            <h3>Xác nhận xóa vé</h3>
+            <p id="deleteTicketText"></p>
+            <div class="modal-actions">
+              <button onclick="closeDeleteTicketModal(true)" class="btn-cancel">
+                Hủy
+              </button>
+              <button onclick="confirmDeleteTicket()" class="btn-confirm">
+                Xóa ngay
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /main-content -->
+    </div>
+    <!-- /admin-container -->
+
+    <script src="../JS/admin.js"></script>
+  </body>
+</html>

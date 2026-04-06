@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rikkei Cinema - ticket</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../CSS/booking.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="movie-header">
+        <div class="poster">🎬</div>
+        <div class="movie-meta">
+          <h1 id="movieTitle">Tên phim</h1>
+          <div class="tags" id="movieTags"></div>
+          <div class="duration" id="movieDuration"></div>
+        </div>
+      </div>
+
+      <div class="section-label">Chọn suất chiếu</div>
+      <div class="showtime-row" id="timeRow"></div>
+
+      <div class="screen-wrap">
+        <div class="screen"></div>
+        <div class="screen-label">Màn hình</div>
+      </div>
+
+      <div class="seat-map" id="seatMap"></div>
+
+      <div class="legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #334155"></div>
+          Thường
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #7c3aed"></div>
+          VIP
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #e8b84b"></div>
+          Đang chọn
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background: #2a2020"></div>
+          Đã bán
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-bar">
+      <div class="summary-info">
+        <div class="selected-seats-text">Ghế đã chọn</div>
+        <div class="selected-seats-list" id="seatList">Chưa chọn ghế</div>
+      </div>
+      <div class="total-price" id="totalPrice">0đ</div>
+      <button class="pay-btn" id="payBtn" disabled onclick="openPayment()">
+        Thanh toán
+      </button>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <div class="payment-overlay" id="payOverlay">
+      <div class="payment-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Xác nhận thanh toán</div>
+        <div class="sheet-row">
+          <span>Phim</span><strong id="conf-movie">—</strong>
+        </div>
+        <div class="sheet-row">
+          <span>Suất chiếu</span><strong id="conf-time">—</strong>
+        </div>
+        <div class="sheet-row">
+          <span>Ghế</span><strong id="conf-seats">—</strong>
+        </div>
+        <div class="sheet-row"><span>Rạp</span><strong>CGV Vincom</strong></div>
+        <div class="sheet-total">
+          <span>Tổng cộng</span>
+          <div class="amount" id="conf-total">0đ</div>
+        </div>
+        <button class="pay-final-btn" onclick="confirmPay()">
+          Xác nhận & Thanh toán
+        </button>
+        <button class="cancel-btn" onclick="closePayment()">Hủy</button>
+      </div>
+    </div>
+    <script src="../JS/booking.js"></script>
+  </body>
+</html>

@@ -1,0 +1,314 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 73px;
+    top: 0;
+    position: fixed;
+    width: 100%;
+    z-index: 1;
+    background-color: #181111;
+    padding: 0 40px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo span {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo_text span {
+    color: #E60A15;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    margin: 20px;
+    font-size: 16px;
+    position: relative
+}
+
+.nav a:hover {
+    color: #E70814;
+}
+
+.btn_header {
+    background-color: #E70814;
+    color: white;
+    margin: 20px;
+    padding: 10px 20px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn_header:hover {
+    background-color: #ff1a1a;
+    transform: scale(1.02);
+}
+
+body {
+    background: radial-gradient(circle, #3b0f0f, #140808);
+}
+
+/* đăng ký */
+.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin-top: 70px;
+}
+
+.login_box {
+    width: 450px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 15px;
+    overflow: hidden;
+    color: white;
+    text-align: center;
+    background-color: #181111 !important;
+}
+
+.card-banner {
+    width: 100%;
+    height: 150px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-banner img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-banner::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.login_box h1 {
+    margin: 20px 0;
+    font-size: 22px;
+}
+
+.form_group {
+    text-align: left;
+    padding: 0 25px;
+    margin-bottom: 15px;
+}
+
+.form_group label {
+    font-size: 13px;
+}
+
+.input_box {
+    position: relative;
+}
+
+.input_box input {
+    width: 100%;
+    padding: 12px 40px 12px 12px;
+    border-radius: 10px;
+    border: 1px solid #444;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    margin-top: 5px;
+}
+
+.input_box input:focus {
+    border-color: red;
+    box-shadow: 0 0 8px red;
+}
+
+.icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    cursor: pointer;
+}
+
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 0 25px;
+    margin: 10px 0;
+}
+.form__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.form__check input[type="checkbox"] {
+  display: none;
+}
+
+.form__check-box {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  border: 1.5px solid #2e3447;
+  border-radius: 4px;
+  background: #181111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.form__check input:checked ~ .form__check-box {
+  background: #e8272a;
+  border-color: #e8272a;
+}
+
+.form__check input:checked ~ .form__check-box::after {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.form__check-text {
+  font-size: 0.82rem;
+  color: #9aa0b4;
+  line-height: 1.5;
+}
+.options a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.btn_login {
+    width: calc(100% - 50px);
+    margin: 10px 25px;
+    padding: 12px;
+    background: red;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn_login:hover {
+    background: #ff1a1a;
+    transform: scale(1.02);
+}
+
+.register {
+    font-size: 13px;
+    margin: 10px 0 20px;
+}
+
+.register a {
+    color: red;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+.link-red:hover {
+    color: #ff5457;
+}
+@media (max-width: 768px) {
+    header {
+        padding: 0 20px;
+        height: auto;
+        flex-direction: column;
+        padding-bottom: 10px;
+    }
+
+    .nav {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav a {
+        margin: 5px 10px;
+        font-size: 14px;
+    }
+
+    .btn_header {
+        display: none; 
+    }
+
+    .login {
+        height: auto; 
+        padding: 100px 15px 40px; 
+    }
+
+    .login_box {
+        width: 100%; 
+        max-width: 400px;
+    }
+
+    .card-banner {
+        height: 120px; 
+    }
+}
+
+/* Điện thoại nhỏ hơn 480px */
+@media (max-width: 480px) {
+    .login_box h1 {
+        font-size: 18px;
+        margin: 15px 0;
+    }
+
+    .form_group {
+        padding: 0 20px; 
+    }
+
+    .input_box input {
+        padding: 14px 40px 14px 12px; 
+        font-size: 16px; 
+    }
+
+    .options {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+        padding: 0 20px;
+    }
+
+    .btn_login {
+        width: calc(100% - 40px);
+        margin: 10px 20px;
+        padding: 15px; 
+    }
+}
